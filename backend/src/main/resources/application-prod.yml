@@ -1,0 +1,28 @@
+# Production profile overrides (activate with SPRING_PROFILES_ACTIVE=prod)
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+  mail:
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+
+tarsiq:
+  jwt:
+    secret: ${JWT_SECRET}
+  auth:
+    refresh-cookie-secure: true
+  mail:
+    console-mode: false
+
+logging:
+  level:
+    root: WARN
+    edu.citu.tarsiq: INFO

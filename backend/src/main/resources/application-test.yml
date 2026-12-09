@@ -1,0 +1,19 @@
+# Test profile configuration (activate with SPRING_PROFILES_ACTIVE=test)
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  ai:
+    openai:
+      api-key: test-dummy-key
+
+tarsiq:
+  jwt:
+    secret: ${JWT_SECRET:local-dev-jwt-secret-key-must-be-at-least-32-characters-long}
+  mail:
+    console-mode: true
+
+logging:
+  level:
+    root: WARN
+    edu.citu.tarsiq: INFO
